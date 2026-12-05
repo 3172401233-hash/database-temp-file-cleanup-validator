@@ -1,0 +1,131 @@
+{
+  "now": 20000.0,
+  "policy": {
+    "min_age_seconds": 0.0,
+    "completion_grace_seconds": 1.0,
+    "read_grace_seconds": 5.0,
+    "cancel_grace_seconds": 5.0,
+    "restart_grace_seconds": 5.0,
+    "recovery_grace_seconds": 5.0
+  },
+  "creation_age": {
+    "max_age_seconds": 1800.0
+  },
+  "files": [
+    {
+      "file_id": "f-sort-old-attempt1",
+      "path": "/var/local/spill/q-sort-001/attempt-1/sort-seg-0.tmp",
+      "query_id": "q-sort-001",
+      "session_id": "sess-7",
+      "workload": "sort",
+      "attempt": 1,
+      "owner_pid": 4201,
+      "size_bytes": 8388608,
+      "created_at": 10000.0,
+      "completed_at": 10200.0,
+      "segments": [
+        {"segment_id": "sort-seg-0", "start": 0, "end": 8191}
+      ]
+    },
+    {
+      "file_id": "f-sort-new-attempt2",
+      "path": "/var/local/spill/q-sort-001/attempt-2/sort-seg-0.tmp",
+      "query_id": "q-sort-001",
+      "session_id": "sess-7",
+      "workload": "sort",
+      "attempt": 2,
+      "owner_pid": 4300,
+      "size_bytes": 8388608,
+      "created_at": 13200.0,
+      "completed_at": 13400.0,
+      "segments": [
+        {"segment_id": "sort-seg-0", "start": 0, "end": 8191}
+      ]
+    },
+    {
+      "file_id": "f-hash-canceled",
+      "path": "/var/local/spill/q-hash-002/sess-8/hash-seg-3.tmp",
+      "query_id": "q-hash-002",
+      "session_id": "sess-8",
+      "workload": "hash_agg",
+      "attempt": 1,
+      "owner_pid": 4401,
+      "size_bytes": 2097152,
+      "created_at": 15000.0,
+      "completed_at": 15200.0,
+      "segments": [
+        {"segment_id": "hash-seg-3", "start": 24576, "end": 32767}
+      ]
+    },
+    {
+      "file_id": "f-sort-active-reader",
+      "path": "/var/local/spill/q-sort-003/sess-9/sort-seg-1.tmp",
+      "query_id": "q-sort-003",
+      "session_id": "sess-9",
+      "workload": "sort",
+      "attempt": 1,
+      "owner_pid": 4501,
+      "size_bytes": 4194304,
+      "created_at": 10000.0,
+      "completed_at": 10100.0,
+      "segments": [
+        {"segment_id": "sort-seg-1", "start": 8192, "end": 16383}
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "mapping_id": "m-sort-old-merge",
+      "file_id": "f-sort-old-attempt1",
+      "reader_id": "merge-worker-7",
+      "session_id": "sess-7",
+      "pid": 4201,
+      "opened_at": 10300.0,
+      "segment_id": "sort-seg-0",
+      "range": {"segment_id": "sort-seg-0", "start": 0, "end": 4095},
+      "last_read_at": 11500.0,
+      "read_count": 0
+    },
+    {
+      "mapping_id": "m-hash-agg-reader",
+      "file_id": "f-hash-canceled",
+      "reader_id": "hash-probe-8",
+      "session_id": "sess-8",
+      "pid": 4401,
+      "opened_at": 15300.0,
+      "segment_id": "hash-seg-3",
+      "last_read_at": 15900.0,
+      "read_count": 8,
+      "closed_at": 16000.0
+    },
+    {
+      "mapping_id": "m-sort-active-mmap",
+      "file_id": "f-sort-active-reader",
+      "reader_id": "sort-merge-9",
+      "session_id": "sess-9",
+      "pid": 4501,
+      "opened_at": 10200.0,
+      "segment_id": "sort-seg-1",
+      "last_read_at": 19000.0,
+      "read_count": 0
+    }
+  ],
+  "events": [
+    {"event_id": "e-old-created", "event_type": "file_created", "at": 10000.0, "seq": 1, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-old-attempt1", "path": "/var/local/spill/q-sort-001/attempt-1/sort-seg-0.tmp"},
+    {"event_id": "e-old-completed", "event_type": "file_completed", "at": 10200.0, "seq": 2, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-old-attempt1"},
+    {"event_id": "e-old-read-a", "event_type": "read_occurred", "at": 11000.0, "seq": 3, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-old-attempt1", "mapping_id": "m-sort-old-merge", "read_count_delta": 6},
+    {"event_id": "e-old-read-b", "event_type": "read_occurred", "at": 11500.0, "seq": 4, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-old-attempt1", "mapping_id": "m-sort-old-merge", "read_count_delta": 6},
+    {"event_id": "e-old-crash", "event_type": "process_crashed", "at": 12000.0, "seq": 5, "query_id": "q-sort-001", "session_id": "sess-7", "pid": 4201, "reason": "merge worker segmentation fault"},
+    {"event_id": "e-old-restart", "event_type": "process_restarted", "at": 13000.0, "seq": 6, "query_id": "q-sort-001", "session_id": "sess-7", "pid": 4300, "reason": "supervisor restarted session"},
+    {"event_id": "e-retry-new-created", "event_type": "file_created", "at": 13200.0, "seq": 7, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-new-attempt2", "path": "/var/local/spill/q-sort-001/attempt-2/sort-seg-0.tmp"},
+    {"event_id": "e-retry-new-completed", "event_type": "file_completed", "at": 13400.0, "seq": 8, "query_id": "q-sort-001", "session_id": "sess-7", "file_id": "f-sort-new-attempt2"},
+    {"event_id": "e-same-query-retry", "event_type": "query_retried", "at": 13100.0, "seq": 9, "query_id": "q-sort-001", "session_id": "sess-7", "attempt": 1, "new_attempt": 2, "reason": "same query restarted with a new attempt"},
+    {"event_id": "e-hash-created", "event_type": "file_created", "at": 15000.0, "seq": 10, "query_id": "q-hash-002", "session_id": "sess-8", "file_id": "f-hash-canceled", "path": "/var/local/spill/q-hash-002/sess-8/hash-seg-3.tmp"},
+    {"event_id": "e-hash-completed", "event_type": "file_completed", "at": 15200.0, "seq": 11, "query_id": "q-hash-002", "session_id": "sess-8", "file_id": "f-hash-canceled"},
+    {"event_id": "e-hash-cancel", "event_type": "query_canceled", "at": 15500.0, "seq": 12, "query_id": "q-hash-002", "session_id": "sess-8", "attempt": 1, "reason": "user canceled hash aggregation"},
+    {"event_id": "e-hash-close", "event_type": "mapping_closed", "at": 16000.0, "seq": 13, "query_id": "q-hash-002", "session_id": "sess-8", "file_id": "f-hash-canceled", "mapping_id": "m-hash-agg-reader"},
+    {"event_id": "e-active-created", "event_type": "file_created", "at": 10000.0, "seq": 14, "query_id": "q-sort-003", "session_id": "sess-9", "file_id": "f-sort-active-reader", "path": "/var/local/spill/q-sort-003/sess-9/sort-seg-1.tmp"},
+    {"event_id": "e-active-completed", "event_type": "file_completed", "at": 10100.0, "seq": 15, "query_id": "q-sort-003", "session_id": "sess-9", "file_id": "f-sort-active-reader"},
+    {"event_id": "e-active-read", "event_type": "read_occurred", "at": 19000.0, "seq": 16, "query_id": "q-sort-003", "session_id": "sess-9", "file_id": "f-sort-active-reader", "mapping_id": "m-sort-active-mmap", "read_count_delta": 27}
+  ]
+}
